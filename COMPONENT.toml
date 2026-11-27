@@ -1,0 +1,6 @@
+[component]
+name = "SigmaOS-excalidraw"
+description = "Excalidraw .excalidraw JSON file parser and validator in Rust"
+category = "tools"
+license = "GPL-3.0-or-later"
+language = "rust"
