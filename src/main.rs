@@ -1,38 +1,65 @@
-use clap::{Parser, Subcommand};
-use sigmaos_excalidraw::ExcalidrawFile;
-use std::fs;
-use std::process;
+//! sigmaos-excalidraw — SigmaOS .excalidraw diagram file CLI
+#![forbid(unsafe_code)]
+//! Backed by `sigmaos_excalidraw::{ExcalidrawFile, ExcalidrawError}`.
+//! `validate`/`stats`/`export` work on `.excalidraw` JSON files directly.
 
-#[derive(Parser)]
-#[command(name = "sigmaos-excalidraw", about = "Excalidraw JSON file parser and validator")]
-struct Cli {
-    #[command(subcommand)]
-    command: Commands,
+use sigmaos_excalidraw::ExcalidrawFile;
+use std::env;
+use std::fs;
+use std::process::exit;
+
+fn usage() -> ! {
+    eprintln!("usage: sigmaos-excalidraw <command> <file.excalidraw>");
+    eprintln!("commands:");
+    eprintln!("  validate <file>   validate file structure and elements");
+    eprintln!("  stats <file>      element counts by type");
+    eprintln!("  export <file>     print normalized JSON");
+    exit(2);
 }
 
-#[derive(Subcommand)]
-enum Commands {
-    /// Validate an .excalidraw JSON file
-    Validate { path: String },
+fn load(path: &str) -> Result<ExcalidrawFile, String> {
+    let text = fs::read_to_string(path).map_err(|e| format!("cannot read {path}: {e}"))?;
+    ExcalidrawFile::from_json(&text).map_err(|e| e.to_string())
 }
 
 fn main() {
-    let cli = Cli::parse();
-    match cli.command {
-        Commands::Validate { path } => {
-            let raw = fs::read_to_string(&path).unwrap_or_else(|e| {
-                eprintln!("Failed to read {}: {}", path, e);
-                process::exit(1);
-            });
-            let file = ExcalidrawFile::from_json(&raw).unwrap_or_else(|e| {
-                eprintln!("Parse error: {}", e);
-                process::exit(1);
-            });
-            if let Err(e) = file.validate() {
-                eprintln!("Validation error: {}", e);
-                process::exit(1);
+    let args: Vec<String> = env::args().skip(1).collect();
+    if args.len() != 2 {
+        usage();
+    }
+    let result: Result<(), String> = (|| {
+        match args[0].as_str() {
+            "validate" => {
+                let f = load(&args[1])?;
+                f.validate().map_err(|e| e.to_string())?;
+                println!("valid: {} elements, version {}", f.elements.len(), f.version);
             }
-            println!("Valid Excalidraw file ({} elements)", file.elements.len());
+            "stats" => {
+                let f = load(&args[1])?;
+                f.validate().map_err(|e| e.to_string())?;
+                let mut counts: Vec<(String, usize)> = f.element_count_by_type().into_iter().collect();
+                counts.sort();
+                for (t, n) in counts {
+                    println!("{t}: {n}");
+                }
+            }
+            "export" => {
+                let f = load(&args[1])?;
+                let out = serde_json::to_string_pretty(&f).map_err(|e| e.to_string())?;
+                println!("{out}");
+            }
+            other => return Err(format!("unknown command: {other}")),
+        }
+        Ok(())
+    })();
+    match result {
+        Ok(()) => {}
+        Err(e) => {
+            eprintln!("sigmaos-excalidraw: {e}");
+            if e.starts_with("unknown command") {
+                usage();
+            }
+            exit(1);
         }
     }
 }
