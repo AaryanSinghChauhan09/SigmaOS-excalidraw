@@ -32,12 +32,17 @@ fn main() {
             "validate" => {
                 let f = load(&args[1])?;
                 f.validate().map_err(|e| e.to_string())?;
-                println!("valid: {} elements, version {}", f.elements.len(), f.version);
+                println!(
+                    "valid: {} elements, version {}",
+                    f.elements.len(),
+                    f.version
+                );
             }
             "stats" => {
                 let f = load(&args[1])?;
                 f.validate().map_err(|e| e.to_string())?;
-                let mut counts: Vec<(String, usize)> = f.element_count_by_type().into_iter().collect();
+                let mut counts: Vec<(String, usize)> =
+                    f.element_count_by_type().into_iter().collect();
                 counts.sort();
                 for (t, n) in counts {
                     println!("{t}: {n}");

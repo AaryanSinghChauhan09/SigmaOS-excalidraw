@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 
-use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use thiserror::Error;
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -114,14 +114,20 @@ mod tests {
                 ExcalidrawElement {
                     id: "el-1".to_string(),
                     element_type: ElementType::Rectangle,
-                    x: 0.0, y: 0.0, width: 100.0, height: 50.0,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 100.0,
+                    height: 50.0,
                     stroke_color: "#000000".to_string(),
                     fill_style: "solid".to_string(),
                 },
                 ExcalidrawElement {
                     id: "el-2".to_string(),
                     element_type: ElementType::Text,
-                    x: 10.0, y: 10.0, width: 80.0, height: 20.0,
+                    x: 10.0,
+                    y: 10.0,
+                    width: 80.0,
+                    height: 20.0,
                     stroke_color: "#000000".to_string(),
                     fill_style: "none".to_string(),
                 },
@@ -171,14 +177,23 @@ mod tests {
     #[test]
     fn test_element_type_from_str_valid() {
         // Arrange / Act / Assert
-        assert_eq!(ElementType::from_str("rectangle"), Ok(ElementType::Rectangle));
+        assert_eq!(
+            ElementType::from_str("rectangle"),
+            Ok(ElementType::Rectangle)
+        );
         assert_eq!(ElementType::from_str("ellipse"), Ok(ElementType::Ellipse));
         assert_eq!(ElementType::from_str("diamond"), Ok(ElementType::Diamond));
         assert_eq!(ElementType::from_str("text"), Ok(ElementType::Text));
         assert_eq!(ElementType::from_str("arrow"), Ok(ElementType::Arrow));
         assert_eq!(ElementType::from_str("line"), Ok(ElementType::Line));
-        assert_eq!(ElementType::from_str("freedrawing"), Ok(ElementType::FreeDrawing));
-        assert_eq!(ElementType::from_str("freedraw"), Ok(ElementType::FreeDrawing));
+        assert_eq!(
+            ElementType::from_str("freedrawing"),
+            Ok(ElementType::FreeDrawing)
+        );
+        assert_eq!(
+            ElementType::from_str("freedraw"),
+            Ok(ElementType::FreeDrawing)
+        );
     }
 
     #[test]
@@ -187,7 +202,10 @@ mod tests {
         let result = ElementType::from_str("polygon");
 
         // Assert
-        assert_eq!(result, Err(ExcalidrawError::UnknownElementType("polygon".to_string())));
+        assert_eq!(
+            result,
+            Err(ExcalidrawError::UnknownElementType("polygon".to_string()))
+        );
     }
 
     #[test]
@@ -196,7 +214,10 @@ mod tests {
         let element = ExcalidrawElement {
             id: "  ".to_string(),
             element_type: ElementType::Rectangle,
-            x: 0.0, y: 0.0, width: 100.0, height: 50.0,
+            x: 0.0,
+            y: 0.0,
+            width: 100.0,
+            height: 50.0,
             stroke_color: "#000000".to_string(),
             fill_style: "solid".to_string(),
         };
@@ -255,13 +276,76 @@ mod tests {
             version: 2,
             source: "test".to_string(),
             elements: vec![
-                ExcalidrawElement { id: "1".to_string(), element_type: ElementType::Rectangle, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
-                ExcalidrawElement { id: "2".to_string(), element_type: ElementType::Ellipse, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
-                ExcalidrawElement { id: "3".to_string(), element_type: ElementType::Diamond, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
-                ExcalidrawElement { id: "4".to_string(), element_type: ElementType::Text, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "none".to_string() },
-                ExcalidrawElement { id: "5".to_string(), element_type: ElementType::Arrow, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
-                ExcalidrawElement { id: "6".to_string(), element_type: ElementType::Line, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
-                ExcalidrawElement { id: "7".to_string(), element_type: ElementType::FreeDrawing, x: 0.0, y: 0.0, width: 10.0, height: 10.0, stroke_color: "#000".to_string(), fill_style: "solid".to_string() },
+                ExcalidrawElement {
+                    id: "1".to_string(),
+                    element_type: ElementType::Rectangle,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "2".to_string(),
+                    element_type: ElementType::Ellipse,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "3".to_string(),
+                    element_type: ElementType::Diamond,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "4".to_string(),
+                    element_type: ElementType::Text,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "none".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "5".to_string(),
+                    element_type: ElementType::Arrow,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "6".to_string(),
+                    element_type: ElementType::Line,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
+                ExcalidrawElement {
+                    id: "7".to_string(),
+                    element_type: ElementType::FreeDrawing,
+                    x: 0.0,
+                    y: 0.0,
+                    width: 10.0,
+                    height: 10.0,
+                    stroke_color: "#000".to_string(),
+                    fill_style: "solid".to_string(),
+                },
             ],
             app_state: HashMap::new(),
         };
