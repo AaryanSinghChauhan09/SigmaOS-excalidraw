@@ -30,7 +30,7 @@ pub enum ElementType {
 }
 
 impl ElementType {
-    pub fn from_str(s: &str) -> Result<Self, ExcalidrawError> {
+    pub fn parse(s: &str) -> Result<Self, ExcalidrawError> {
         match s {
             "rectangle" => Ok(Self::Rectangle),
             "ellipse" => Ok(Self::Ellipse),
@@ -175,31 +175,25 @@ mod tests {
     }
 
     #[test]
-    fn test_element_type_from_str_valid() {
+    fn test_element_type_parse_valid() {
         // Arrange / Act / Assert
+        assert_eq!(ElementType::parse("rectangle"), Ok(ElementType::Rectangle));
+        assert_eq!(ElementType::parse("ellipse"), Ok(ElementType::Ellipse));
+        assert_eq!(ElementType::parse("diamond"), Ok(ElementType::Diamond));
+        assert_eq!(ElementType::parse("text"), Ok(ElementType::Text));
+        assert_eq!(ElementType::parse("arrow"), Ok(ElementType::Arrow));
+        assert_eq!(ElementType::parse("line"), Ok(ElementType::Line));
         assert_eq!(
-            ElementType::from_str("rectangle"),
-            Ok(ElementType::Rectangle)
-        );
-        assert_eq!(ElementType::from_str("ellipse"), Ok(ElementType::Ellipse));
-        assert_eq!(ElementType::from_str("diamond"), Ok(ElementType::Diamond));
-        assert_eq!(ElementType::from_str("text"), Ok(ElementType::Text));
-        assert_eq!(ElementType::from_str("arrow"), Ok(ElementType::Arrow));
-        assert_eq!(ElementType::from_str("line"), Ok(ElementType::Line));
-        assert_eq!(
-            ElementType::from_str("freedrawing"),
+            ElementType::parse("freedrawing"),
             Ok(ElementType::FreeDrawing)
         );
-        assert_eq!(
-            ElementType::from_str("freedraw"),
-            Ok(ElementType::FreeDrawing)
-        );
+        assert_eq!(ElementType::parse("freedraw"), Ok(ElementType::FreeDrawing));
     }
 
     #[test]
-    fn test_element_type_from_str_unknown() {
+    fn test_element_type_parse_unknown() {
         // Arrange / Act
-        let result = ElementType::from_str("polygon");
+        let result = ElementType::parse("polygon");
 
         // Assert
         assert_eq!(
