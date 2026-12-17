@@ -16,3 +16,7 @@ Excalidraw .excalidraw JSON file parser and validator in Rust.
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-excalidraw-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
