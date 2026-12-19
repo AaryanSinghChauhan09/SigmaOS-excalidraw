@@ -1,6 +1,6 @@
 ---
 name: sigmaos-excalidraw-maintenance
-description: Maintain SigmaOS-excalidraw (system): Excalidraw .excalidraw JSON file parser and validator in Rust
+description: "Maintain SigmaOS-excalidraw (system): Excalidraw .excalidraw JSON file parser and validator in Rust"
 ---
 
 # SigmaOS-excalidraw Maintenance & Parity Skill
