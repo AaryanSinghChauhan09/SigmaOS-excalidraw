@@ -6,7 +6,7 @@ Excalidraw .excalidraw JSON file parser and validator in Rust
 
 SigmaOS-excalidraw is a SigmaOS component. **Language:** rust · **Category:** tools
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-excalidraw`
 
 **Depends on:** (none)
 
