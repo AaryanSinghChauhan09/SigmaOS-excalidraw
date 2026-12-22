@@ -3,7 +3,7 @@ name = "sigmaos-excalidraw"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Project"]
-description = "Excalidraw .excalidraw JSON file parser/validator in Rust"
+description = "Excalidraw .excalidraw JSON file parser and validator in Rust"
 license = "GPL-3.0-or-later"
 readme = "README.md"
 
