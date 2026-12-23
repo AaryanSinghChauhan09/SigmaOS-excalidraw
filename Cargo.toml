@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["SigmaOS Project"]
 description = "Excalidraw .excalidraw JSON file parser and validator in Rust"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-excalidraw"
 readme = "README.md"
 
 [dependencies]
