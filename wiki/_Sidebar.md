@@ -1,6 +1,7 @@
 ## SigmaOS-excalidraw
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-excalidraw — Development Plan
 - [excalidraw_Wiki](excalidraw_Wiki.md) — SigmaOS-excalidraw Component Wiki
 
 ## Fleet
